@@ -1,0 +1,114 @@
+[
+  {
+    "scene_id": "scene-19",
+    "template_scene": "scene-19",
+    "block_type": "HOOK",
+    "start_wi": 1,
+    "end_wi": 9
+  },
+  {
+    "scene_id": "scene-04",
+    "template_scene": "scene-4",
+    "block_type": "HOOK",
+    "start_wi": 10,
+    "end_wi": 15
+  },
+  {
+    "scene_id": "scene-16",
+    "template_scene": "scene-16",
+    "block_type": "EXPANSION",
+    "start_wi": 24,
+    "end_wi": 29
+  },
+  {
+    "scene_id": "scene-11",
+    "template_scene": "scene-11",
+    "block_type": "EXPANSION",
+    "start_wi": 33,
+    "end_wi": 43
+  },
+  {
+    "scene_id": "scene-10",
+    "template_scene": "scene-10",
+    "block_type": "INSIGHT",
+    "start_wi": 45,
+    "end_wi": 49
+  },
+  {
+    "scene_id": "scene-07",
+    "template_scene": "scene-7",
+    "block_type": "INSIGHT",
+    "start_wi": 50,
+    "end_wi": 55
+  },
+  {
+    "scene_id": "scene-12",
+    "template_scene": "scene-12",
+    "block_type": "INSIGHT",
+    "start_wi": 56,
+    "end_wi": 61
+  },
+  {
+    "scene_id": "scene-03",
+    "template_scene": "scene-3",
+    "block_type": "INSIGHT",
+    "start_wi": 62,
+    "end_wi": 66
+  },
+  {
+    "scene_id": "scene-02",
+    "template_scene": "scene-2",
+    "block_type": "INSIGHT",
+    "start_wi": 67,
+    "end_wi": 73
+  },
+  {
+    "scene_id": "scene-06",
+    "template_scene": "scene-6",
+    "block_type": "AMPLIFICATION",
+    "start_wi": 74,
+    "end_wi": 78
+  },
+  {
+    "scene_id": "scene-08",
+    "template_scene": "scene-8",
+    "block_type": "AMPLIFICATION",
+    "start_wi": 87,
+    "end_wi": 89
+  },
+  {
+    "scene_id": "scene-15",
+    "template_scene": "scene-15",
+    "block_type": "AMPLIFICATION",
+    "start_wi": 96,
+    "end_wi": 99
+  },
+  {
+    "scene_id": "scene-09",
+    "template_scene": "scene-9",
+    "block_type": "AMPLIFICATION",
+    "start_wi": 104,
+    "end_wi": 119
+  },
+  {
+    "scene_id": "scene-14",
+    "template_scene": "scene-14",
+    "block_type": "CTA",
+    "start_wi": 120,
+    "end_wi": 127
+  },
+  {
+    "scene_id": "scene-13",
+    "template_scene": "scene-13",
+    "block_type": "CTA",
+    "start_wi": 133,
+    "end_wi": 141
+  },
+  {
+    "scene_id": "scene-16",
+    "template_scene": "scene-16",
+    "block_type": "CTA",
+    "start_wi": 142,
+    "end_wi": 145
+  }
+]

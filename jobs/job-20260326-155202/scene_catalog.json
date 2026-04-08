@@ -1,0 +1,180 @@
+{
+  "source_file": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\design_kit\\style_html.txt",
+  "generated_at": "2026-03-27T11:13:44.028982+00:00",
+  "scenes": [
+    {
+      "scene_name": "scene-2",
+      "node_count": 3,
+      "text_node_count": 2,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "overlay-placeholder"
+      ],
+      "html": "<div class=\"frame scene-2\">\n    <div class=\"red-bg-texture\"></div>\n    <div class=\"node\" style=\"--x: 50%; --y: 22%; --ax: 0.5; --ay: 0.5; --z: 3;\">\n      <div class=\"title-top\">БЫТЬ</div>\n    </div>\n    <div class=\"node\" style=\"--x: 50%; --y: 50%; --ax: 0.5; --ay: 0.5; --z: 4;\">\n      <div class=\"overlay-placeholder\" style=\"--w: 320px; --h: 320px;\"></div>\n    </div>\n    <div class=\"node\" style=\"--x: 50%; --y: 78%; --ax: 0.5; --ay: 0.5; --z: 3;\">\n      <div class=\"title-bottom\">ГОЛОДНЫМ</div>\n    </div>\n  </div>"
+    },
+    {
+      "scene_name": "scene-3",
+      "node_count": 4,
+      "text_node_count": 3,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "overlay-placeholder"
+      ],
+      "html": "<div class=\"frame scene-3\" style=\"background-color: var(--red-color);\">\n    <div class=\"red-bg-texture\"></div>\n    <div class=\"node\" style=\"--x: 78%; --y: 31%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n      <div class=\"title-star\">*</div>\n    </div>\n    <div class=\"node\" style=\"--x: 21%; --y: 37%; --ax: 0; --ay: 0.5; --z: 3;\">\n      <div class=\"title-small-top\">совет не про</div>\n    </div>\n    <div class=\"node\" style=\"--x: 50%; --y: 50%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n      <div class=\"title-huge\">ДЕНЬГИ</div>\n    </div>\n    <div class=\"node\" style=\"--x: 50%; --y: 80%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n      <div class=\"overlay-placeholder\" style=\"--w: 280px; --h: 450px;\"></div>\n    </div>\n  </div>"
+    },
+    {
+      "scene_name": "scene-4",
+      "node_count": 2,
+      "text_node_count": 1,
+      "image_node_count": 2,
+      "placeholder_classes": [
+        "overlay-placeholder",
+        "icon-placeholder"
+      ],
+      "html": "<div class=\"frame scene-4\" style=\"background-color: #ffffff;\"> \n    <div class=\"node\" style=\"--x: 22%; --y: 66%; --ax: 0.5; --ay: 0.5; --z: 1;\">\n      <div class=\"overlay-placeholder\" style=\"--w: 110px; --h: 430px; border-color: rgba(0,0,0,0.16); background: transparent;\"></div>\n    </div>\n    <div class=\"node\" style=\"--x: 70%; --y: 58%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n      <div class=\"creator-text-group\">\n        <div class=\"title-small-black\">любой</div>\n        <div class=\"title-huge-red\">КРЕАТОР</div>\n        <div class=\"bottom-row\">\n          <div class=\"icon-placeholder\"></div>\n          <div class=\"title-medium-black\">начинает<br>работу</div>\n        </div>\n      </div>\n    </div>\n  </div>"
+    },
+    {
+      "scene_name": "scene-5",
+      "node_count": 5,
+      "text_node_count": 1,
+      "image_node_count": 4,
+      "placeholder_classes": [
+        "overlay-placeholder"
+      ],
+      "html": "<div class=\"frame scene-5\">\n    <div class=\"bg-video\"></div>\n    <div class=\"node\" style=\"--x: 50%; --y: 45%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n      <div class=\"refov-text-group\">\n        <div class=\"title-refov-small\">с поиска</div>\n        <div class=\"title-refov-huge title-huge-white-textured\">РЕФОВ</div>\n      </div>\n    </div>\n    <div class=\"node\" style=\"--x: 0%; --y: 100%; --ax: 0; --ay: 1; --z: 5;\">\n      <div class=\"overlay-placeholder collage-item\" style=\"--w: 240px; --h: 300px;\"></div>\n    </div>\n    <div class=\"node\" style=\"--x: 85%; --y: 15%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: 5deg;\">\n      <div class=\"overlay-placeholder collage-item\" style=\"--w: 120px; --h: 150px;\"></div>\n    </div>\n    <div class=\"node\" style=\"--x: 90%; --y: 85%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: -8deg;\">\n      <div class=\"overlay-placeholder collage-item\" style=\"--w: 140px; --h: 180px;\"></div>\n    </div>\n    <div class=\"node\" style=\"--x: 10%; --y: 10%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: -3deg;\">\n      <div class=\"overlay-placeholder collage-item\" style=\"--w: 100px; --h: 120px;\"></div>\n    </div>\n  </div>"
+    },
+    {
+      "scene_name": "scene-6",
+      "node_count": 4,
+      "text_node_count": 1,
+      "image_node_count": 2,
+      "placeholder_classes": [
+        "overlay-placeholder"
+      ],
+      "html": "<div class=\"frame scene-6\">\n  <div class=\"node\" style=\"--x: 50%; --y: 40%; --ax: 0.5; --ay: 0.5; --z: 1; --sc: 1.2;\">\n    <div class=\"overlay-placeholder\" style=\"--w: 500px; --h: 600px; background: rgba(255,255,255,0.05); filter: blur(2px);\"></div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 85%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n    <div class=\"funnel-container\">\n      <div class=\"funnel-circle\" style=\"width: 100px; height: 100px; opacity: 1;\"></div>\n      <div class=\"funnel-circle\" style=\"width: 200px; height: 200px; opacity: 0.8;\"></div>\n      <div class=\"funnel-circle\" style=\"width: 350px; height: 350px; opacity: 0.6;\"></div>\n      <div class=\"funnel-circle\" style=\"width: 550px; height: 550px; opacity: 0.4;\"></div>\n      <div class=\"funnel-circle\" style=\"width: 800px; height: 800px; opacity: 0.2;\"></div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 35%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"exciting-group\">\n      <div class=\"title-exciting-small\">это так</div>\n      <div class=\"title-exciting-huge title-huge-white-textured\">УВЛЕКАТЕЛЬНО</div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 58%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n    <div class=\"overlay-placeholder\" style=\"--w: 180px; --h: 220px; background: transparent; border: none;\">\n       </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-7",
+      "node_count": 2,
+      "text_node_count": 1,
+      "image_node_count": 2,
+      "placeholder_classes": [
+        "overlay-placeholder",
+        "falling-character-placeholder"
+      ],
+      "html": "<div class=\"frame scene-7 scene-overconsumption\">\n  <div class=\"node\" style=\"--x: 15%; --y: 50%; --ax: 0; --ay: 0.5; --z: 2;\">\n    <div class=\"overconsumption-group\">\n      <div class=\"title-vicious-small\">порочный круг</div>\n      <div class=\"title-over-top title-red-textured\">ПЕРЕ -</div>\n      <div class=\"title-over-bottom title-red-textured\">ПОТРЕБЛЕНИЯ</div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 52%; --y: 58%; --ax: 0.5; --ay: 0.5; --z: 5; --rot: -15deg;\">\n    <div class=\"overlay-placeholder falling-character-placeholder\" \n         style=\"--w: 280px; --h: 350px; background: transparent; border: 2px dashed rgba(255,255,255,0.2);\">\n      </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-8",
+      "node_count": 2,
+      "text_node_count": 1,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "overlay-placeholder"
+      ],
+      "html": "<div class=\"frame scene-8\">\n  <div class=\"node\" style=\"--x: 50%; --y: 50%; --ax: 0.5; --ay: 0.5; --z: 1;\">\n    <div class=\"fisheye-container\">\n      <div class=\"overlay-placeholder\" style=\"--w: 100%; --h: 100%; border: none; background: transparent;\"></div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 49%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"fisheye-text\">1. ищешь реф</div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-9",
+      "node_count": 3,
+      "text_node_count": 3,
+      "image_node_count": 0,
+      "placeholder_classes": [],
+      "html": "<div class=\"frame scene-9\">\n  <div class=\"node\" style=\"--x: 50%; --y: 28%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n    <div class=\"anxiety-top-group\">\n      <div class=\"title-already-small\">всё уже</div>\n      <div class=\"title-invented-huge title-huge-white-textured\">ПРИДУМАНО</div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 75%; --ax: 0.5; --ay: 0.5; --z: 2;\">\n    <div class=\"title-anxiety-warp title-red-textured\">ТРЕВОГОЙ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 55%; --ax: 0.5; --ay: 0.5; --z: 10; --rot: 5deg;\">\n    <div class=\"anxiety-character-box\" style=\"--w: 200px; --h: 220px;\">\n      <span style=\"color: white; font-size: 10px; opacity: 0.5;\">IMG</span>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-10",
+      "node_count": 1,
+      "text_node_count": 1,
+      "image_node_count": 0,
+      "placeholder_classes": [],
+      "html": "<div class=\"frame scene-10\">\n  <div class=\"red-bg-texture\"></div>\n  <div class=\"vignette\" style=\"opacity: 0.1; mix-blend-mode: multiply;\"></div>\n  <div class=\"node\" style=\"--x: 50%; --y: 50%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"no-ideas-group\">\n      <div class=\"title-ideas-small\">но дело<br>не в том, что</div>\n      <div class=\"title-ideas-huge title-huge-white-textured\">ИДЕЙ НЕТ</div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-11",
+      "node_count": 6,
+      "text_node_count": 6,
+      "image_node_count": 0,
+      "placeholder_classes": [],
+      "html": "<div class=\"frame scene-11\">\n  <div class=\"red-bg-texture\"></div>\n  <div class=\"node\" style=\"--x: 8%; --y: 20%; --ax: 0; --ay: 0.5; --z: 2;\">\n    <div class=\"huge-white-text text-im\">ИМ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 79%; --y: 40%; --ax: 0.5; --ay: 0.5; --z: 3;\">\n    <div class=\"huge-white-text text-prosto\">ПРОСТО</div>\n  </div>\n  <div class=\"node\" style=\"--x: 48%; --y: 85%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n    <div class=\"huge-white-text text-appear\">ПОЯВИТЬСЯ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 101%; --y: 62%; --ax: 1; --ay: 0.5; --z: 2;\">\n    <div class=\"huge-white-text text-ne\">НЕ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 8%; --y: 55%; --ax: 1; --ay: 0.5; --z: 2;\">\n    <div class=\"huge-white-text text-uje\">УЖЕ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 11%; --y: 45%; --ax: 0; --ay: 0.5; --z: 10; --rot: -5deg;\">\n    <div class=\"no-place-subgroup\">\n      <div class=\"text-sub-small\"><span>но дело</span><span>не в том, что</span></div>\n      <div class=\"text-negde-bold\">негде</div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-12",
+      "node_count": 4,
+      "text_node_count": 3,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "clouds-object-placeholder"
+      ],
+      "html": "<div class=\"frame scene-12\">\n  <div class=\"node\" style=\"--x: 70%; --y: 35%; --ax: 0.5; --ay: 0.5; --z: 12;\">\n    <div class=\"space-sub-text\">\n      чтобы<br>создавать,<br>нужно\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 74%; --y: 55%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"title-space-perspective\">\n      <span style=\"--scale: 2.5; --space: 14px;\">П</span><span style=\"--scale: 2.36; --space: 12px;\">Р</span><span style=\"--scale: 2.23; --space: 10px;\">О</span><span style=\"--scale: 2.09; --space: 9px;\">С</span><span style=\"--scale: 1.95; --space: 8px;\">Т</span><span style=\"--scale: 1.82; --space: 6px;\">Р</span><span style=\"--scale: 1.68; --space: 5px;\">А</span><span style=\"--scale: 1.55; --space: 4px;\">Н</span><span style=\"--scale: 1.41; --space: 3px;\">С</span><span style=\"--scale: 1.27; --space: 2px;\">Т</span><span style=\"--scale: 1.14; --space: 1px;\">В</span><span style=\"--scale: 1;\">О</span>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 76%; --y: 65%; --ax: 0.5; --ay: 0.5; --z: 12;\">\n    <div class=\"space-sub-text\">\n      для<br>своих<br>идей\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 80%; --y: 20%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n    <div class=\"clouds-object-placeholder\" style=\"--w: 150px; --h: 150px;\">\n      </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-13",
+      "node_count": 5,
+      "text_node_count": 3,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "final-image-placeholder"
+      ],
+      "html": "<div class=\"frame scene-13\">\n  <div class=\"node\" style=\"--x: 50%; --y: 15%; --ax: 0.5; --ay: 0.5;\">\n    <h1 class=\"final-huge-title\">РАЗВИВАТЬ</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 45%; --ax: 0.5; --ay: 0.5;\">\n    <div class=\"final-image-placeholder\">\n      </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 60%; --ax: 0.5; --ay: 0.5; --z: 12;\">\n    <div class=\"final-handwritten\">\n      визуальную<br>насмотренность\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 70%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <h2 class=\"final-huge-title\">НЕОБХОДИМО</h2>\n  </div>\n  <div class=\"node\" style=\"--x: 42%; --y: 84%; --ax: 0.5; --ay: 0.5; --z: 6;\">\n    <div class=\"final-footer-text\">\n      <div>\n        Ты открываешь новую вкладку, чтобы найти единый реф, но находишь десятки, сохранишь, сравниваешь, анализируешь... В какой-то момент перестаешь понимать, что именно ты хотел создать изначально, потому что чужие решения начинают казаться точнее, чище, убедительнее, чем твои собственные мысли.\n      </div>\n      <div>\n        Чем больше ты смотришь, тем сложнее отличить себя. Твой мозг заполняется формами, цветами, шрифтами, композициями, трендами, алгоритмами, чужими методами. Пока в какой-то момент не остается свободного пространства для собственной идеи. А ведь реф — это всего лишь направление.\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-14",
+      "node_count": 3,
+      "text_node_count": 2,
+      "image_node_count": 2,
+      "placeholder_classes": [
+        "placeholder-label"
+      ],
+      "html": "<div class=\"frame scene-14\">\n  <div class=\"node\" style=\"--x: 50%; --y: 28%; --ax: 0.5; --ay: 0.5;\">\n    <div class=\"dosed-huge-title\">НО</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 50%; --ax: 0.5; --ay: 0.5;\">\n    <div class=\"binocular-viewport\">\n      <img src=\"../templates/1000059037-removebg-preview.png\" class=\"inner-content-image\" alt=\"Refs\">\n      <div class=\"camera-overlay-layer\">\n        </div>\n      <div class=\"placeholder-label\">IMG</div>\n    </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 74%; --ax: 0.5; --ay: 0.5;\">\n    <div style=\"display: flex; flex-direction: column; align-items: center;\">\n      <div class=\"dosed-sub-text\">делай это</div>\n      <div class=\"dosed-huge-title\" style=\"font-size: 120px;\">ДОЗИРОВАННО</div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-15",
+      "node_count": 3,
+      "text_node_count": 2,
+      "image_node_count": 5,
+      "placeholder_classes": [
+        "minute-content-placeholder",
+        "minute-clock-placeholder",
+        "minute-character-placeholder"
+      ],
+      "html": "<div class=\"frame scene-15\">\n  <div class=\"red-bg-texture\"></div>\n  <div class=\"node\" style=\"--x: 50%; --y: 14%; --ax: 0.5; --ay: 0.5; --z: 8;\">\n    <div class=\"minute-small-text\">выдели</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 26%; --ax: 0.5; --ay: 0.5; --z: 9;\">\n    <div class=\"minute-huge-text\">60 МИНУТ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 49%; --y: 70%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n    <div class=\"minute-content-placeholder\">\n      <div class=\"minute-clock-placeholder\">\n        <img src=\"YOUR_CLOCK_IMAGE.png\" class=\"minute-clock-image\" alt=\"Clock\">\n      </div>\n      <div class=\"minute-character-placeholder\">\n        <img src=\"YOUR_CHARACTER_IMAGE.png\" class=\"minute-character-image\" alt=\"Character at desk\">\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-16",
+      "node_count": 5,
+      "text_node_count": 4,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "analysis-board-placeholder"
+      ],
+      "html": "<div class=\"frame scene-16\">\n  <div class=\"node\" style=\"--x: 18%; --y: 27%; --ax: 0.5; --ay: 0.5; --z: 8;\">\n    <div class=\"tech-label\">палитра</div>\n  </div>\n  <div class=\"node\" style=\"--x: 76%; --y: 27%; --ax: 0.5; --ay: 0.5; --z: 8;\">\n    <div class=\"tech-label\">типографика</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 46%; --ax: 0.5; --ay: 0.5; --z: 5;\">\n    <div class=\"analysis-board-placeholder\">\n      </div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 71%; --ax: 0.5; --ay: 0.5; --z: 12;\">\n    <h1 class=\"huge-title-red\">ПРОАНАЛИЗИРУЙ</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 32%; --y: 79%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"sub-caption\">\n      <span>анализ</span>\n      <span>референсов</span>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-18",
+      "node_count": 8,
+      "text_node_count": 5,
+      "image_node_count": 0,
+      "placeholder_classes": [],
+      "html": "<div class=\"frame scene-18\">\n  <div class=\"red-bg-texture\"></div>\n  <svg class=\"investigation-thread-svg\" viewBox=\"0 0 375 667\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <line class=\"investigation-thread-line\" x1=\"-8\" y1=\"214\" x2=\"138\" y2=\"182\" />\n    <line class=\"investigation-thread-line\" x1=\"138\" y1=\"182\" x2=\"298\" y2=\"296\" />\n    <line class=\"investigation-thread-line\" x1=\"98\" y1=\"280\" x2=\"298\" y2=\"296\" />\n    <line class=\"investigation-thread-line\" x1=\"98\" y1=\"280\" x2=\"12\" y2=\"430\" />\n    <line class=\"investigation-thread-line\" x1=\"12\" y1=\"430\" x2=\"182\" y2=\"586\" />\n    <line class=\"investigation-thread-line\" x1=\"318\" y1=\"418\" x2=\"182\" y2=\"586\" />\n    <line class=\"investigation-thread-line\" x1=\"298\" y1=\"296\" x2=\"376\" y2=\"296\" />\n    <line class=\"investigation-thread-line\" x1=\"318\" y1=\"418\" x2=\"376\" y2=\"472\" />\n  </svg>\n  <div class=\"node\" style=\"--x: 24%; --y: 29%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: -8deg;\">\n    <div class=\"investigation-ref\" style=\"width: 48px; height: 48px;\"></div>\n  </div>\n  <div class=\"node\" style=\"--x: 80%; --y: 41%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: 8deg;\">\n    <div class=\"investigation-ref\" style=\"width: 72px; height: 104px;\"></div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 84%; --ax: 0.5; --ay: 0.5; --z: 4; --rot: 8deg;\">\n    <div class=\"investigation-ref\" style=\"width: 110px; height: 62px;\"></div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 57%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <h1 class=\"investigation-title\">ЧТО ТЫ<br>НАСОХРАНЯЛ</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 25%; --y: 36%; --ax: 0.5; --ay: 0.5; --z: 11; --rot: -10deg;\">\n    <div class=\"investigation-note investigation-note-circle\">палитра</div>\n  </div>\n  <div class=\"node\" style=\"--x: 8%; --y: 16%; --ax: 0.5; --ay: 0.5; --z: 11; --rot: -8deg;\">\n    <div class=\"investigation-note\">типографика</div>\n  </div>\n  <div class=\"node\" style=\"--x: 77%; --y: 28%; --ax: 0.5; --ay: 0.5; --z: 11; --rot: -8deg;\">\n    <div class=\"investigation-note\">сетка</div>\n  </div>\n  <div class=\"node\" style=\"--x: 44%; --y: 75%; --ax: 0.5; --ay: 0.5; --z: 11; --rot: -6deg;\">\n    <div class=\"investigation-note\">композиция</div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-19",
+      "node_count": 3,
+      "text_node_count": 3,
+      "image_node_count": 0,
+      "placeholder_classes": [],
+      "html": "<div class=\"frame scene-19\">\n  <div class=\"red-bg-texture\"></div>\n  <div class=\"node\" style=\"--x: 50%; --y: 37%; --ax: 0.5; --ay: 0.5; --z: 8;\">\n    <div class=\"break-small-text\">разорви</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 48%; --ax: 0.5; --ay: 0.5; --z: 9;\">\n    <div class=\"break-huge-text\">ПОРОЧНЫЙ</div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 64%; --ax: 0.5; --ay: 0.5; --z: 9;\">\n    <div class=\"break-huge-text\">КРУГ</div>\n  </div>\n</div>"
+    },
+    {
+      "scene_name": "scene-20",
+      "node_count": 6,
+      "text_node_count": 5,
+      "image_node_count": 1,
+      "placeholder_classes": [
+        "circle-image-placeholder"
+      ],
+      "html": "<div class=\"frame scene-20\">\n  <div class=\"node\" style=\"--x: 37.5%; --y: 24%; --ax: 0.5; --ay: 0.5; --z: 4;\">\n    <h1 class=\"huge-title-red-profile\">А УРОКИ</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 23%; --y: 36%; --ax: 0.5; --ay: 0.5; --z: 4;\">\n    <h1 class=\"huge-title-red-profile\">ПО</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 4%; --y: 56%; --ax: 0.5; --ay: 0.5; --z: 0;\">\n    <div class=\"circle-image-placeholder\"></div>\n  </div>\n  <div class=\"node\" style=\"--x: 50%; --y: 56%; --ax: 0.5; --ay: 0.5; --z: 10;\">\n    <div class=\"profile-handwritten\">дизайну<br>/анимации</div>\n  </div>\n  <div class=\"node\" style=\"--x: 40%; --y: 72%; --ax: 0.5; --ay: 0.5; --z: 4;\">\n    <h1 class=\"huge-title-red-profile\">В МОЕМ</h1>\n  </div>\n  <div class=\"node\" style=\"--x: 51%; --y: 84%; --ax: 0.5; --ay: 0.5; --z: 4;\">\n    <h1 class=\"huge-title-red-profile\">ПРОФИЛЕ</h1>\n  </div>\n</div>"
+    }
+  ]
+}

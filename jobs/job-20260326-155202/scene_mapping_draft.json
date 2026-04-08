@@ -1,0 +1,110 @@
+[
+  {
+    "scene_number": 1,
+    "start_word_index": 1,
+    "end_word_index": 3,
+    "purpose": "Стой. .... Просто остановись."
+  },
+  {
+    "scene_number": 2,
+    "start_word_index": 4,
+    "end_word_index": 9,
+    "purpose": "Они хотят, чтобы ты потерял всё."
+  },
+  {
+    "scene_number": 3,
+    "start_word_index": 10,
+    "end_word_index": 15,
+    "purpose": "Твой «финансовый пирог»… он уже горит."
+  },
+  {
+    "scene_number": 4,
+    "start_word_index": 16,
+    "end_word_index": 21,
+    "purpose": "А ты даже не чувствуешь дыма."
+  },
+  {
+    "scene_number": 5,
+    "start_word_index": 22,
+    "end_word_index": 23,
+    "purpose": "Слушай внимательно."
+  },
+  {
+    "scene_number": 6,
+    "start_word_index": 24,
+    "end_word_index": 29,
+    "purpose": ".... Есть инструмент, о котором все молчат."
+  },
+  {
+    "scene_number": 7,
+    "start_word_index": 30,
+    "end_word_index": 43,
+    "purpose": "Потому что он скучный. Потому что он не обещает иксов. Это их главный обман."
+  },
+  {
+    "scene_number": 8,
+    "start_word_index": 44,
+    "end_word_index": 51,
+    "purpose": ".... Смотри. Это не акции. Не крипта. Это облигации."
+  },
+  {
+    "scene_number": 9,
+    "start_word_index": 52,
+    "end_word_index": 61,
+    "purpose": "Думаешь, это для пенсионеров? .... Это для тех, кто хочет выжить."
+  },
+  {
+    "scene_number": 10,
+    "start_word_index": 62,
+    "end_word_index": 66,
+    "purpose": "Это не покупка. Это займ."
+  },
+  {
+    "scene_number": 11,
+    "start_word_index": 67,
+    "end_word_index": 73,
+    "purpose": "Ты даёшь в долг государству или корпорации-гиганту."
+  },
+  {
+    "scene_number": 12,
+    "start_word_index": 74,
+    "end_word_index": 82,
+    "purpose": "Они обязаны вернуть тебе всё. До копейки. По закону."
+  },
+  {
+    "scene_number": 13,
+    "start_word_index": 83,
+    "end_word_index": 91,
+    "purpose": "А за твоё ожидание… они платят. Стабильно. По графику."
+  },
+  {
+    "scene_number": 14,
+    "start_word_index": 92,
+    "end_word_index": 107,
+    "purpose": "Каждая тысяча приносит тебе сто двадцать рублей в год. Без паники. Без новостей. Это твоя броня."
+  },
+  {
+    "scene_number": 15,
+    "start_word_index": 108,
+    "end_word_index": 122,
+    "purpose": "Но никто не скажет тебе правду. Какие бумаги — броня, а какие — просто мусор?"
+  },
+  {
+    "scene_number": 16,
+    "start_word_index": 123,
+    "end_word_index": 135,
+    "purpose": "Через четыре дня. Только один раз. Оля покажет, как отличить одно от другого."
+  },
+  {
+    "scene_number": 17,
+    "start_word_index": 136,
+    "end_word_index": 144,
+    "purpose": "Активы для роста. И активы для выживания. Это финал."
+  },
+  {
+    "scene_number": 18,
+    "start_word_index": 145,
+    "end_word_index": 148,
+    "purpose": ".... Запись по ссылке. Действуй."
+  }
+]

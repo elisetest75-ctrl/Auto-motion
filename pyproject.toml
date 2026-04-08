@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "viral-video-pipeline"
+version = "0.1.0"
+description = "Automated CLI pipeline for generating viral vertical video assets."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.8,<3",
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "tests*"]

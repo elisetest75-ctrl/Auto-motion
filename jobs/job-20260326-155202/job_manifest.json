@@ -1,0 +1,60 @@
+{
+  "job_id": "job-20260326-155202",
+  "created_at": "2026-03-26T15:52:02.580855+00:00",
+  "updated_at": "2026-03-27T11:15:15.184248+00:00",
+  "status": "running",
+  "current_step": "scenes",
+  "artifacts": {
+    "post": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\post.txt",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.181152+00:00"
+    },
+    "voiceover_script": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\voiceover_script.txt",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.182189+00:00"
+    },
+    "voiceover_script_numbered": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\voiceover_script_numbered.txt",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.182189+00:00"
+    },
+    "scene_mapping_draft": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\scene_mapping_draft.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.182189+00:00"
+    },
+    "voice_mp3": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\voice.mp3",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.182189+00:00"
+    },
+    "word_timings": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\word_timings.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.183184+00:00"
+    },
+    "scene_plan": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\scene_plan.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.183184+00:00"
+    },
+    "scene_index": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\scenes\\index.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.183681+00:00"
+    },
+    "job_manifest": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\job_manifest.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.185410+00:00"
+    },
+    "scene_catalog": {
+      "path": "C:\\Users\\Элизабет\\Desktop\\WORK\\Авто-монтаж рилс\\jobs\\job-20260326-155202\\scene_catalog.json",
+      "exists": true,
+      "updated_at": "2026-03-27T11:15:15.184248+00:00"
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: viral-video-pipeline
+Version: 0.1.0
+Summary: Automated CLI pipeline for generating viral vertical video assets.
+Requires-Python: >=3.11
+Requires-Dist: pydantic<3,>=2.8
+Requires-Dist: requests<3,>=2.31
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"
