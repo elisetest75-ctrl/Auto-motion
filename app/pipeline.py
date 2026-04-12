@@ -20,7 +20,9 @@ from app.models import (
     WordTimingsDocument,
 )
 from app.prompt_loader import PromptLoader
+from app.scene_render import StandaloneSceneRenderer
 from app.scene_kit import SceneKitParser
+from app.text_repair import repair_text
 
 
 class PipelineService:
@@ -35,6 +37,7 @@ class PipelineService:
         self.prompt_loader = prompt_loader or PromptLoader()
         self.gemini_client = gemini_client or GeminiClient()
         self.scene_kit_parser = scene_kit_parser or SceneKitParser()
+        self.scene_renderer = StandaloneSceneRenderer(scene_kit_parser=self.scene_kit_parser)
 
     def create_job(self, post_path: str, job_id: str | None = None) -> JobManifest:
         return self.job_store.create_job(Path(post_path), job_id=job_id)
@@ -99,6 +102,12 @@ class PipelineService:
 
     def resume(self, job_id: str | None = None) -> JobManifest:
         return self.run_all_until_wait(job_id=job_id)
+
+    def render_scene_preview(self, scene_id: str, job_id: str | None = None) -> Path:
+        resolved_job_id = self.job_store.resolve_job_id(job_id)
+        registry = self.job_store.get_registry(resolved_job_id)
+        preview_path = self.scene_renderer.render_job_scene_preview(registry.job_dir, scene_id)
+        return preview_path
 
     def _run_script_step(self, manifest: JobManifest, registry: ArtifactRegistry) -> JobManifest:
         post_text = registry.path("post").read_text(encoding="utf-8")
@@ -198,6 +207,7 @@ class PipelineService:
         except PydanticValidationError as exc:
             raise ValidationError(f"Invalid scene plan returned by Gemini: {exc}") from exc
         validated_plan = self._hydrate_scene_plan(validated_plan, registry)
+        validated_plan = ScenePlanDocument.model_validate(repair_text(validated_plan.model_dump()))
         self._validate_scene_plan(validated_plan, catalog, registry)
 
         registry.path("scene_plan").write_text(validated_plan.model_dump_json(indent=2), encoding="utf-8")

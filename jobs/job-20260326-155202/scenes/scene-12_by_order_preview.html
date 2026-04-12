@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>scene-15 Preview</title>
+  <style>
+/* Подключаем шрифты (замени пути на свои, если нужно) */
+    @font-face {
+      font-family: 'Compacta LT Light Compress CY';
+      src: local('Compacta LT Light Compress CY'), url('../../../Fonts/Compacta LT Light Compress CY/Compacta LT Light Compress.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Onmark Trial';
+      src: local('Onmark Trial'), url('../../../Fonts/Onmark Trial/Onmark TRIAL Regular.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Wahupop';
+      src: local('Wahupop'), url('../../../Fonts/Wahupop/ddd.ttf') format('truetype');
+    }
+
+    :root {
+      --bg-color: #000000;
+      --red-color: #a81317;
+      --text-width: 375px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: repeat(4, var(--text-width));
+      justify-content: center;
+      align-content: start;
+      gap: 24px;
+      padding: 24px;
+      box-sizing: border-box;
+      background-color: #1a1a1a;
+      font-family: 'Compacta LT Light Compress CY', sans-serif;
+    }
+
+    .frame {
+      width: var(--text-width);
+      height: 667px;
+      flex: 0 0 auto;
+      background-color: var(--bg-color);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--bg-color);
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.18) 100%);
+    }
+
+    .node {
+      position: absolute;
+      z-index: var(--z, 10);
+      left: var(--x, 0);
+      top: var(--y, 0);
+      transform:
+        translate(calc(-1 * var(--ax, 0) * 100%), calc(-1 * var(--ay, 0) * 100%))
+        rotate(var(--rot, 0deg))
+        scale(var(--sc, 1));
+      transform-origin: calc(var(--ax, 0) * 100%) calc(var(--ay, 0) * 100%);
+      pointer-events: none;
+    }
+
+    /* Основной красный текст */
+    .main-title {
+      font-family: 'Compacta LT Light Compress CY', sans-serif;
+      font-weight: 400;
+      width: 100%;
+      font-size: 196px;
+      line-height: 0.8;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: -1px;
+      margin: 0;
+      user-select: none;
+      /* Немного "сплющим" буквы для эффекта плаката */
+      white-space: nowrap;
+      transform: none;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+    }
+
+    .main-title,
+    .title-huge-red {
+      background-image:
+        linear-gradient(rgba(189, 8, 20, 0.82), rgba(189, 8, 20, 0.82)),
+        url('../../../templates/old-red-background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-red-textured {
+      background-image:
+        linear-gradient(rgba(189, 8, 20, 0.82), rgba(189, 8, 20, 0.82)),
+        url('../../../templates/old-red-background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-huge-white-textured {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+        url('../../../templates/1000059030.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Рукописный текст с наложением картинки */
+    .hand-title {
+      font-family: 'Onmark Trial', cursive;
+      display: inline-block;
+      font-size: 70px;
+      text-align: center;
+      width: 110%; /* Чуть шире контейнера для экспрессии */
+      padding-inline: 22px;
+      margin-inline: -22px;
+      
+      /* ЭФФЕКТ НАЛОЖЕНИЯ КАРТИНКИ */
+      background-image: url('../../../templates/image_2026-03-03_00-59-12-photoaidcom-invert.png'); 
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0.77;
+      text-shadow: 
+        0 0 2px rgba(255,255,255,0.45),
+        1px 1px 0 rgba(255,255,255,0.18),
+        2px 2px 0 rgba(0,0,0,0.18);
+      filter: contrast(1.05) brightness(1.08) drop-shadow(0 0 1px rgba(255,255,255,0.35));
+    }
+
+    /* Симуляция персонажа снизу (как на фото) */
+    .character-placeholder {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(to top, rgba(0,0,0,1) 70%, transparent);
+      z-index: 5;
+    }
+
+    /* Стили для кадра 2 */
+    .title-top {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    color: #1a1a1a; /* Почти черный, как на скрине */
+    font-size: 160px;
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    }
+
+    .title-bottom {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    color: #1a1a1a;
+    font-size: 145px; /* Чуть меньше, чтобы влезло длинное слово */
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    }
+
+    /* Универсальный контейнер для наложения любых картинок */
+    .overlay-placeholder {
+    /* Берем значения из инлайновых стилей, если их нет — ставим по умолчанию 200px */
+    width: var(--w, 200px);
+    height: var(--h, 200px);
+  
+    border: 2px dashed rgba(0,0,0,0.2);
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    }
+
+    .overlay-placeholder::after {
+    content: 'IMG';
+    font-family: sans-serif;
+    font-size: 10px;
+    color: rgba(0,0,0,0.4);
+    }
+
+    /* Фон кадра — переопределяем для этого слайда */
+    .frame.scene-2 {
+    background-color: var(--red-color) !important;
+    }
+
+    .red-bg-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url('../../../templates/old-red-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    }
+
+    /* Стили для кадра 3 */
+    /* Маленький текст сверху */
+    .title-small-top {
+    font-family: 'Wahupop', Arial, sans-serif; 
+    font-weight: 400;
+    color: #1f1e1e;
+    font-size: 24px;
+    text-transform: lowercase;
+    letter-spacing: 0px;
+    white-space: nowrap;
+    }
+
+    /* Огромное слово ДЕНЬГИ */
+    .title-huge {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    color: #1a1a1a;
+    font-size: 220px; 
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -3px; 
+    user-select: none;
+    }
+
+    /* Символ звездочки */
+    .title-star {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    color: #1a1a1a;
+    font-size: 98px;
+    }
+
+    /* Блок-заглушка для вилки с деньгами */
+    .fork-money-placeholder {
+    width: 280px;
+    height: 400px;
+    border: 2px dashed rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    }
+
+    .fork-money-placeholder::before {
+    content: 'FORK + MONEY IMG';
+    font-family: sans-serif;
+    font-size: 12px;
+    color: #000;
+    text-align: center;
+    }
+
+    /* Стили для четвертого кадра */
+    /* Контейнер для жесткой сцепки текста */
+    .frame.scene-4 {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0) 16%),
+      linear-gradient(96deg, rgba(0,0,0,0) 31%, rgba(0,0,0,0.045) 44%, rgba(0,0,0,0) 57%),
+      linear-gradient(0deg, #efefef, #efefef);
+    }
+
+    .frame.scene-4 .overlay-placeholder {
+    border: 2px dashed rgba(0,0,0,0.18);
+    background: transparent;
+    }
+
+    .frame.scene-4 .overlay-placeholder::after {
+    content: 'IMG';
+    font-family: sans-serif;
+    font-size: 10px;
+    color: rgba(0,0,0,0.35);
+    }
+
+    .creator-text-group {
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    }
+
+    .title-small-black {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.8px;
+    color: #111111;
+    margin: 0 0 2px 0;
+    }
+
+    .title-huge-red {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    display: block;
+    width: max-content;
+    font-size: 150px;
+    line-height: 0.84;
+    letter-spacing: 1px;
+    margin: 0 0 6px 0;
+    text-shadow: none;
+    }
+
+    .bottom-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: max-content;
+    align-self: flex-end;
+    margin-left: 0;
+    }
+
+    .icon-placeholder {
+    width: 25px;
+    height: 50px;
+    border: 1px dashed rgba(0,0,0,0.18);
+    background: transparent;
+    margin-top: 4px;
+    flex: 0 0 auto;
+    }
+
+    .icon-placeholder::after {
+    content: '';
+    }
+
+    .title-medium-black {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.8px;
+    color: #111111;
+    text-align: right;
+    }
+
+    /* Стили для 5 кадра */
+    .frame.scene-5 {
+    background-color: #000000 !important;
+    }
+
+    .refov-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: max-content;
+    }
+
+    /* "с поиска" */
+    .title-refov-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 22px;
+    color: #ffffff;
+    text-transform: lowercase;
+    margin-bottom: -12px; /* Прижимаем к основному слову */
+    margin-left: 5px;
+    }
+
+    /* "РЕФОВ" - используем Compacta, как в ДЕНЬГИ */
+    .title-refov-huge {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 210px;
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin: 0;
+    }
+
+    /* Плейсхолдеры для коллажа (картинки вокруг текста) */
+    .collage-item {
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Стили для кадра 6 */
+    .frame.scene-7 {
+    background-color: #000000 !important;
+    overflow: hidden;
+    }
+
+    .exciting-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    width: max-content;
+    }
+
+    /* "это так" */
+    .title-exciting-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 22px;
+    color: #ffffff;
+    text-transform: lowercase;
+    margin-bottom: -5px;
+    letter-spacing: 1px;
+    }
+
+    /* "УВЛЕКАТЕЛЬНО" */
+    .title-exciting-huge {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 110px; /* Чуть меньше, чем в прошлых кадрах, чтобы влезло в ширину */
+    line-height: 0.9;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    }
+
+    .title-exciting-huge.title-huge-white-textured {
+    color: transparent;
+    }
+
+    /* Контейнер воронки (белые круги) */
+    .funnel-container {
+    position: relative;
+    width: 600px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+    .funnel-circle {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    transform: rotateX(75deg); /* Создаем эффект перспективы на полу */
+    }
+
+    /* Стили для кадра 7 */
+    .frame.scene-overconsumption {
+    background-color: #000000 !important;
+    }
+
+    .overconsumption-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.8;
+    width: max-content;
+    }
+
+    /* "порочный круг" */
+    .title-vicious-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--red-color);
+    text-transform: lowercase;
+    letter-spacing: 0.2px;
+    margin: 4px 0 6px 168px;
+    align-self: flex-start;
+    }
+
+    /* "ПЕРЕ-" */
+    .title-over-top {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 137px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin: 0;
+    }
+
+    /* "ПОТРЕБЛЕНИЯ" */
+    .title-over-bottom {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 137px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-top: -10px;
+    }
+
+    /* Эффект свечения для падающего персонажа (опционально) */
+    .falling-character-placeholder {
+    border: 2px dashed rgba(255,255,255,0.2);
+    background: transparent;
+    filter: none;
+    }
+
+    /* Стили для кадра 8 */
+    .frame.scene-fisheye {
+    background-color: #000000 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    }
+
+    /* Круглый контейнер для видео/картинки */
+    .fisheye-container {
+    width: 350px; /* Почти на всю ширину фрейма */
+    height: 350px;
+    background-color: #1a1a1a; /* Цвет заглушки */
+    border-radius: 50%; /* Делаем круг */
+    overflow: hidden; /* Обрезаем контент по кругу */
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1); /* Легкое свечение */
+    }
+
+    /* Текст поверх видео */
+    .fisheye-text {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: #ffffff;
+    text-align: center;
+    text-transform: lowercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Чтобы текст не терялся */
+    white-space: nowrap;
+    }
+
+    /* Стили для кадра 9*/
+    .frame.scene-anxiety {
+    background-color: #000000 !important;
+    }
+
+    /* Верхний блок: ПРИДУМАНО */
+    .anxiety-top-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: max-content;
+    }
+
+    .title-already-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+    text-transform: lowercase;
+    margin-bottom: 2px;
+    }
+
+    .title-invented-huge {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 150px;
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    }
+
+    /* Нижний блок: ТРЕВОГОЙ (эффект изгиба) */
+    .title-anxiety-warp {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 176px;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    display: inline-block;
+    line-height: 1;
+    }
+
+    .title-anxiety-warp span {
+    display: inline-block;
+    background-image:
+      linear-gradient(rgba(189, 8, 20, 0.82), rgba(189, 8, 20, 0.82)),
+      url('../../../templates/old-red-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    /* Контейнер для персонажа */
+    .anxiety-character-box {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+    /* Стили для кадра 10 */
+    .frame.scene-no-ideas,
+    .frame.scene-10 {
+    background-color: var(--red-color) !important; /* Используем фирменный красный */
+    }
+
+    .no-ideas-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: max-content;
+    }
+
+    /* "НО ДЕЛО НЕ В ТОМ, ЧТО" */
+    .title-ideas-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: #2c2626; /* Черный текст на красном фоне */
+    text-transform: lowercase;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    max-width: 120px; /* Чтобы текст разбился на две короткие строки как на рефе */
+    }
+
+    /* "ИДЕЙ НЕТ" */
+    .title-ideas-huge {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 185px;
+    line-height: 0.85;
+    color: #ffffff; /* Белый массивный шрифт */
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    margin: 0;
+    padding-top: 6px;
+    /* Отрицательный margin, если нужно еще сильнее прижать текст к верхнему блоку */
+    margin-top: -4px; 
+    }
+
+    .title-ideas-huge.title-huge-white-textured {
+    color: transparent;
+    }
+
+    /* Стили для кадра 11 */
+    .frame.scene-no-place,
+    .frame.scene-11 {
+    background-color: var(--red-color) !important;
+    overflow: hidden; /* Обрезаем текст, выходящий за края */
+    }
+
+    /* Общие стили для массивных белых букв */
+    .huge-white-text {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+      url('../../../templates/1000059030.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    line-height: 0.8;
+    letter-spacing: -2px;
+    white-space: nowrap;
+    }
+
+    /* "ИМ" - левый верхний угол */
+    .text-im {
+    font-size: 215px;
+    transform: rotate(13deg);
+    }
+
+    /* "ПРОСТО" - правый край */
+    .text-prosto {
+    font-size: 175px;
+    transform: rotate(-28deg);
+    }
+
+    /* "ПОЯВИТЬСЯ" - нижняя часть */
+    .text-appear {
+    font-size: 210px;
+    transform: rotate(12deg);
+    }
+
+    .text-ne {
+    font-size: 205px;
+    transform: rotate(22deg);
+    }
+
+    .text-uje {
+    font-size: 205px;
+    transform: rotate(-20deg);
+    }
+
+    /* Центральный черный блок текста */
+    .no-place-subgroup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    }
+
+    .text-sub-small {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 18px;
+    color: #2c2626;
+    text-transform: lowercase;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transform: rotate(-10deg);
+    transform-origin: left center;
+    }
+
+    .text-sub-small span {
+    display: block;
+    }
+
+    .text-sub-small span:last-child {
+    margin-left: 8px;
+    }
+
+    .text-negde-bold {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 54px;
+    color: #111111;
+    font-weight: bold;
+    margin-top: -9px;
+    }
+
+    /* Стили для кадра 12 */
+    .frame.scene-space,
+    .frame.scene-12 {
+    background: #67a2cd !important;
+    overflow: hidden;
+    }
+
+    .space-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Выравнивание мелкого текста по правому краю */
+    width: 100%;
+    padding-right: 10%;
+    }
+
+    /* Общий стиль для мелкого темного текста */
+    .space-sub-text {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 25px;
+    color: #222222;
+    line-height: 0.9;
+    text-transform: lowercase;
+    text-align: right;
+    }
+
+    /* Главное слово с перспективой */
+    .title-space-perspective {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 100px;
+    color: #111111;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin: 10px 0;
+
+/* Геометрия: начало больше конца в 2 раза */
+  display: inline-block;
+  transform-origin: left center;
+  transform: perspective(350px) rotateY(40deg) scaleX(1.8);
+
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0;
+    transform-origin: left center;
+    filter: drop-shadow(2px 2px 0px rgba(255,255,255,0.1));
+    }
+
+    .title-space-perspective span {
+    display: inline-block;
+    line-height: 0.50;
+    margin-right: var(--space, 0px);
+    transform-origin: center bottom;
+    transform: scale(var(--scale, 2));
+    }
+
+    /* Пустой блок изображения (если нужно вставить объект в облака) */
+    .clouds-object-placeholder {
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(2px);
+    }
+
+    /* Стили для кадра 13 */
+    .frame.scene-final,
+    .frame.scene-13 {
+    background: #5684a4 !important;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    }
+
+    /* Общие стили для массивных заголовков */
+    .final-huge-title {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 150px;
+    font-weight: 400;
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    text-align: center;
+    display: inline-block;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+      url('../../../templates/1000059030.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    /* Рукописный текст в центре */
+    .final-handwritten {
+    font-family: 'Onmark Trial', cursive;
+    font-size: 30px;
+    color: #111111; /* Черный акцент */
+    line-height: 0.82;
+    text-align: center;
+    transform: rotate(-5deg);
+    margin: -20px 0;
+    z-index: 5;
+    }
+
+    /* Пустой блок изображения (Окно) */
+    .final-image-placeholder {
+    width: 280px;
+    height: 350px;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 20px 0;
+    }
+
+    .final-image-placeholder::after {
+    content: 'IMG';
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    opacity: 1;
+    }
+
+    /* Нижний блок мелкого текста (газетная верстка) */
+    .final-footer-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    font-family: 'Arial', sans-serif;
+    font-size: 8px;
+    line-height: 1;
+    word-spacing: -0.8px;
+    color: #302f2f;
+    text-align: justify;
+    opacity: 0.8;
+    width: 130%;
+    margin-top: 20px;
+   }
+
+   /* Стили для кадра 14 */
+    .frame.scene-dosed,
+    .frame.scene-14 {
+    background-color: #000000 !important;
+    color: #ff0000; /* Основной красный цвет текста */
+    overflow: hidden;
+    box-shadow: none;
+    margin-left: 2px;
+    box-sizing: border-box;
+    }
+
+    /* Общие стили для массивных заголовков */
+    .dosed-huge-title {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 160px;
+    font-weight: 400;
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    text-align: center;
+    background-image:
+      linear-gradient(rgba(189, 8, 20, 0.82), rgba(189, 8, 20, 0.82)),
+      url('../../../templates/old-red-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    .dosed-sub-text {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 20px;
+    color: #ff0000;
+    font-weight: 300;
+    text-transform: lowercase;
+    margin-bottom: -5px;
+    opacity: 0.9;
+    }
+
+    /* Контейнер-бинокль */
+    .binocular-viewport {
+    width: 396px;
+    height: 236px;
+    position: relative;
+    /* Создаем форму объединенных кругов через маску */
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><circle cx="62" cy="52" r="45"/><circle cx="138" cy="52" r="45"/></svg>');
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><circle cx="62" cy="52" r="45"/><circle cx="138" cy="52" r="45"/></svg>');
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    background: #1a1a1a; /* Фон внутри бинокля, если нет картинки */
+    margin: -10px 0;
+    filter:
+      drop-shadow(0 0 0 rgba(255,255,255,0.95))
+      drop-shadow(0 0 0 rgba(255,255,255,0.95))
+      drop-shadow(0 0 0 rgba(255,255,255,0.95));
+    }
+
+    /* Слой для твоего изображения (сетки референсов) */
+    .inner-content-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    transform: scale(0.9);
+    transform-origin: center center;
+    opacity: 0.8;
+    }
+
+    /* Слой для наложения интерфейса затвора/прицела */
+    .camera-overlay-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Чтобы не мешал кликам */
+    background-image: url('IMG'); /* Сюда вставь свой затвор */
+    background-size: 110%; /* Чуть больше, чтобы перекрыть границы */
+    background-position: center;
+    background-repeat: no-repeat;
+    }
+
+    /* Заглушка для пустого блока (если картинка еще не вставлена) */
+    .placeholder-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.3;
+    }
+
+    /* Стили для кадра 15 */
+    .frame.scene-15 {
+    background-color: var(--red-color) !important;
+    overflow: hidden;
+    }
+
+    .frame.scene-15 .red-bg-texture {
+    opacity: 0.16;
+    }
+
+    .minute-small-text {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 28px;
+    line-height: 0.95;
+    color: #151515;
+    text-transform: lowercase;
+    text-align: center;
+    margin: 0;
+    }
+
+    .minute-huge-text {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 178px;
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    margin: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+      url('../../../templates/1000059030.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    .minute-content-placeholder {
+    width: 340px;
+    height: 430px;
+    position: relative;
+    }
+
+    .minute-clock-placeholder {
+    position: absolute;
+    right: -52px;
+    bottom: -34px;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+      url('../../../templates/1000059030.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    overflow: hidden;
+    }
+
+    .minute-clock-placeholder::before {
+    content: 'IMG';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 12px;
+    color: rgba(0,0,0,0.35);
+    letter-spacing: 2px;
+    pointer-events: none;
+    z-index: 2;
+    }
+
+    .minute-clock-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+    }
+
+    .minute-character-placeholder {
+    position: absolute;
+    left: -18px;
+    bottom: -6px;
+    width: 205px;
+    height: 295px;
+    border: 1px dashed rgba(255,255,255,0.3);
+    background: rgba(0,0,0,0.12);
+    overflow: hidden;
+    }
+
+    .minute-character-placeholder::before {
+    content: 'IMG';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+    }
+
+    .minute-character-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    }
+
+    /* Стили для кадра 16 */
+    .frame.scene-16 {
+    background-color: #000000 !important; /* Глубокий черный фон */
+    color: #ffffff;
+    overflow: hidden;
+    }
+
+    /* Массивный заголовок в нижней части */
+    .huge-title-red {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 120px;
+    font-weight: 400;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    text-align: center;
+    margin: 0;
+    padding-top: 10px;
+    background-image:
+      linear-gradient(rgba(189, 8, 20, 0.82), rgba(189, 8, 20, 0.82)),
+      url('../../../templates/old-red-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    /* Технические маркеры*/
+    .tech-label {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 14px;
+    color: #c41e1e;
+    text-transform: lowercase;
+    letter-spacing: 0;
+    margin: 0;
+    }
+
+    /* Подстрочник под заголовком */
+    .sub-caption {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 14px;
+    color: #c41e1e;
+    text-transform: lowercase;
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    white-space: nowrap;
+    }
+
+    /* Пустой блок для IMG */
+    .analysis-board-placeholder {
+    width: 300px;
+    height: 214px;
+    border: 2px solid #353535;
+    background: rgba(88, 88, 88, 0.9);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.06),
+      0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .analysis-board-placeholder::after {
+    content: 'IMG';
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.28);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    }
+
+    /* Стили для кадра 18 */
+    .frame.scene-18,
+    .frame.scene-investigation {
+    background-color: var(--red-color) !important;
+    overflow: hidden;
+    }
+
+    .investigation-thread-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    }
+
+    .investigation-thread-line {
+    stroke: rgba(0, 0, 0, 0.42);
+    stroke-width: 1.4;
+    }
+
+    .investigation-title {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 120px;
+    font-weight: 430;
+    line-height: 0.88;
+    color: #111111;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0;
+    }
+
+    .investigation-note {
+    font-family: 'Onmark Trial', cursive;
+    font-size: 15px;
+    background-image: url('../../../templates/image_2026-03-03_00-59-12-photoaidcom-invert.png');
+    background-size: 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+    }
+
+    .investigation-note-circle {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.9);
+    padding: 3px 14px 6px;
+    border-radius: 52% 44% 56% 42%;
+    transform: rotate(-6deg);
+    }
+
+    .investigation-ref {
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.38);
+    background: rgba(24, 16, 16, 0.82);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.12);
+    }
+
+    .investigation-ref::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #a81317;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    }
+
+    .investigation-ref::before {
+    content: 'IMG';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 2px;
+    }
+
+    /* Стили для кадра 19 */
+    .frame.scene-19 {
+    background-color: var(--red-color) !important;
+    overflow: hidden;
+    }
+
+    .break-small-text {
+    font-family: 'Wahupop', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 0.95;
+    color: #111111;
+    text-transform: lowercase;
+    text-align: center;
+    margin: 0;
+    }
+
+    .break-huge-text {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 160px;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 2;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0;
+    padding-top: 10px;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+      url('../../../templates/1000059030.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    /* Стили для кадра 20 */
+    .frame.scene-profile-link,
+    .frame.scene-20 {
+    background-color: #000000 !important;
+    overflow: hidden;
+    }
+
+    /* Массивный красный заголовок */
+    .huge-title-red-profile {
+    font-family: 'Compacta LT Light Compress CY', sans-serif;
+    font-size: 118px;
+    font-weight: 400;
+    line-height: 0.8;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0;
+    margin: 0;
+    background-image:
+      linear-gradient(rgba(189, 8, 20, 0.96), rgba(189, 8, 20, 0.96)),
+      url('../../../templates/old-red-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    }
+
+    /* Центральный блок-заглушка (вместо тарелки и приборов) */
+    .circle-image-placeholder {
+    width: 1160%;
+    height: 190px;
+    background: #2b2929;
+    border: 2px dashed rgba(255,255,255,0.28);
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .circle-image-placeholder::after {
+    content: 'IMG';
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.42);
+    letter-spacing: 2px;
+    }
+
+    .profile-handwritten {
+    font-family: 'Onmark Trial', cursive;
+    font-size: 33px;
+    line-height: 0.85;
+    color: #111111;
+    text-align: center;
+    white-space: nowrap;
+    margin: 0;
+    }
+
+/* Standalone preview overrides for a single vertical frame. */
+body {
+  grid-template-columns: none;
+  justify-items: center;
+  justify-content: center;
+  align-content: center;
+  min-height: 100vh;
+}
+
+.frame {
+  margin: 24px auto;
+}
+  </style>
+</head>
+<body>
+<div class="frame scene-15">
+  <div class="red-bg-texture"></div>
+  <div class="node" style="--x: 50%; --y: 14%; --ax: 0.5; --ay: 0.5; --z: 8;">
+    <div class="minute-small-text">120 РУБЛЕЙ</div>
+  </div>
+  <div class="node" style="--x: 50%; --y: 26%; --ax: 0.5; --ay: 0.5; --z: 9;">
+    <div class="minute-huge-text">В ГОД</div>
+  </div>
+  <div class="node" style="--x: 49%; --y: 70%; --ax: 0.5; --ay: 0.5; --z: 5;">
+    <div class="minute-content-placeholder">
+      <div class="minute-clock-placeholder">
+        <img src="YOUR_CLOCK_IMAGE.png" class="minute-clock-image" alt="Clock">
+      </div>
+      <div class="minute-character-placeholder">
+        <img src="YOUR_CHARACTER_IMAGE.png" class="minute-character-image" alt="Character at desk">
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

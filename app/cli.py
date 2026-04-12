@@ -24,6 +24,13 @@ def build_parser() -> argparse.ArgumentParser:
     resume = subparsers.add_parser("resume", help="Resume a job from available artifacts.")
     resume.add_argument("--job", help="Optional job id. Latest job is used if omitted.")
 
+    render_preview = subparsers.add_parser(
+        "render-scene-preview",
+        help="Build a standalone HTML preview for one generated scene.",
+    )
+    render_preview.add_argument("scene_id", help="Scene id from scene_plan.json, for example scene-19.")
+    render_preview.add_argument("--job", help="Optional job id. Latest job is used if omitted.")
+
     return parser
 
 
@@ -49,6 +56,10 @@ def main(argv: list[str] | None = None) -> int:
             manifest = service.resume(job_id=args.job)
             print(f"Job {manifest.job_id} status: {manifest.status}. Current step: {manifest.current_step}")
             return 0
+        if args.command == "render-scene-preview":
+            preview_path = service.render_scene_preview(args.scene_id, job_id=args.job)
+            print(f"Scene preview saved to {preview_path}")
+            return 0
     except PipelineError as exc:
         print(f"Pipeline error: {exc}")
         return 1
@@ -57,4 +68,3 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     return 1
-
